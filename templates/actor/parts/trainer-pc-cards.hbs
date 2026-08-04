@@ -1,0 +1,34 @@
+<div class="pta-pc-layout-cards">
+    {{#each pokemon as |pokemon key|}}
+        {{#if (and (not pokemon.active) (not pokemon.missing))}}
+            <div class="pta-card-item" data-pokemon-uuid="{{pokemon.uuid}}" data-uuid="{{pokemon.uuid}}" data-action="selectElement">
+                <div class="pta-card-portrait" style="background-image: url({{pokemon.img}});"></div>
+                <div class="pta-card-name">{{pokemon.name}}</div>
+                <div class="pta-card-controls">
+                    <a class="item-control" data-action="edit" title="PTA.TitleHint.edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <a class="item-control" data-action="pokemonBox" title="PTA.TitleHint.Box">
+                        <i class="fas fa-box-open"></i>
+                    </a>
+                    <a class="item-control" data-action="pokemonRemove" title="PTA.TitleHint.Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        {{/if}}
+        {{#if pokemon.missing}}
+            <div class="pta-card-item pta-card-item--missing" data-pokemon-uuid="{{pokemon.uuid}}" data-uuid="{{pokemon.uuid}}">
+                <div class="pta-card-portrait pta-card-portrait--missing">
+                    <i class="fas fa-link-slash"></i>
+                </div>
+                <div class="pta-card-name">{{pokemon.name}}</div>
+                <div class="pta-card-controls">
+                    <a class="item-control" data-action="pokemonRemove" title="PTA.TitleHint.Delete">
+                        <i class="fas fa-trash"></i>
+                    </a>
+                </div>
+            </div>
+        {{/if}}
+    {{/each}}
+</div>
